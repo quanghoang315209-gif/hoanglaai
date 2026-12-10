@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Hà Phương ✨🎂</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/passcode.css" />
+  <link rel="stylesheet" href="css/clock.css" />
+  <link rel="stylesheet" href="css/cosmos.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <audio id="backgroundMusic" loop preload="auto"></audio>
+    <button id="musicToggle" class="music-toggle hidden" aria-label="Bật/tắt nhạc">
+      <i class="fa-solid fa-music"></i>
+    </button>
+    <section id="page-lock" class="page active" aria-labelledby="passcodeTitle">
+      <canvas id="lockParticles" class="bg-canvas"></canvas>
+      <div class="passcode-card" id="passcodeCard">
+        <div class="passcode-icon">
+          <i class="fa-solid fa-lock" id="lockIcon"></i>
+        </div>
+        <h1 class="passcode-title" id="passcodeTitle">Secret Gift for You</h1>
+        <p class="passcode-sub">Nhập mã bí mật để mở quà nha</p>
+
+        <div class="passcode-dots" id="passcodeDots" aria-label="4 chữ số mật khẩu">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <p class="passcode-error" id="passcodeError" aria-live="polite"></p>
+
+        <div class="keypad" id="keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <span class="key-spacer" aria-hidden="true"></span>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-del" id="keyDelete" aria-label="Xóa">
+            <i class="fa-solid fa-delete-left"></i>
+          </button>
+        </div>
+
+        <p class="passcode-hint" id="passcodeHint">
+          <i class="fa-regular fa-lightbulb"></i> Ngày sinh nhật của bạn đó, lẽ nào không nhớ ?????
+        </p>
+      </div>
+    </section>
+    <section id="page-clock" class="page" aria-label="Đếm ngược tới ngày sinh nhật">
+      <div class="clock-clouds" aria-hidden="true">
+        <span class="cloud-blob c1"></span>
+        <span class="cloud-blob c2"></span>
+        <span class="cloud-blob c3"></span>
+        <span class="cloud-blob c4"></span>
+      </div>
+
+      <div class="clock-stage">
+        <div class="clock-date-wrap" id="clockDateWrap">
+          <p class="clock-date-text" id="clockDateText">Thứ Năm, Ngày 10 Tháng 12, Năm 2026</p>
+          <svg class="date-circle-svg" viewBox="0 0 360 70" preserveAspectRatio="none">
+            <path
+              class="date-circle-path"
+              d="M 24,38 C 20,12 135,5 225,8 C 315,11 352,22 346,42 C 340,62 245,66 155,63 C 58,60 12,48 26,28"
+            />
+          </svg>
+        </div>
+
+        <div class="clock-box" id="clockBox">
+          <div class="clock-digits" id="clockDigits">
+            <span class="digit-slot">2</span>
+            <span class="digit-slot">3</span>
+            <span class="digit-slot">:</span>
+            <span class="digit-slot">5</span>
+            <span class="digit-slot">2</span>
+          </div>
+        </div>
+
+        <div class="clock-bday-pop" id="clockBdayPop">
+          <p class="bday-pop-main">HAPPY<br />BIRTHDAY</p>
+          <p class="bday-pop-name" id="clockBdayName">HÀ PHƯƠNG</p>
+        </div>
+      </div>
+    </section>
+    <div id="cosmos-shell" class="cosmos-shell hidden">
+      <canvas id="cosmosBgCanvas" class="bg-canvas"></canvas>
+      <div class="cosmos-nebula" aria-hidden="true"></div>
+      <section id="scene-intro" class="cosmos-scene active">
+        <canvas id="flowerCanvas" class="full-canvas"></canvas>
+
+        <div id="introTitleWrap" class="intro-title-wrap">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <div class="crown-badge"><i class="fa-solid fa-crown"></i></div>
+          <h2 class="script-hero">Happy<br />Birthday</h2>
+        </div>
+
+        <button type="button" id="exploreBtn" class="cosmic-btn intro-explore hidden">
+          <span>✦</span> KHÁM PHÁ ĐIỀU KỲ DIỆU <span>✦</span>
+        </button>
+      </section>
+      <section id="scene-calendar" class="cosmos-scene">
+        <div class="balloons-layer" id="calBalloons" aria-hidden="true"></div>
+
+        <div class="calendar-layout">
+          <div class="cal-left">
+            <div class="hero-crest">
+              <div class="orbit-ring small" aria-hidden="true"></div>
+              <div class="crown-badge"><i class="fa-solid fa-crown"></i></div>
+              <h2 class="script-hero medium">Happy<br />Birthday</h2>
+            </div>
+
+            <div class="recipient-banner">
+              <span class="spark">✦</span>
+              <span id="calRecipientName">HÀ PHƯƠNG</span>
+              <span class="spark">✦</span>
+            </div>
+
+            <p class="cal-wish" id="calShortWish"></p>
+
+            <button type="button" id="openLetterBtn" class="cosmic-btn">
+              <i class="fa-regular fa-envelope"></i> Mở thư chúc mừng <span>✦</span>
+            </button>
+          </div>
+
+          <div class="cal-right">
+            <div class="calendar-card">
+              <div class="calendar-head">
+                <span>✦</span>
+                <span id="calendarMonthLabel">Tháng 12</span>
+                <span>✦</span>
+              </div>
+              <div class="calendar-weekdays">
+                <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span class="sun">CN</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+          </div>
+        </div>
+        <div id="letterModal" class="cosmic-modal" aria-hidden="true">
+          <div class="letter-dialog">
+            <button type="button" id="closeLetterBtn" class="modal-close-btn" aria-label="Đóng thư">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="letter-pill" id="letterEyebrow">✦ Thư Chúc Mừng Sinh Nhật ✦</div>
+            <h3 class="letter-heading" id="letterTitle">Đôi Lời Gửi Đến Hà Phương</h3>
+            <p class="letter-content" id="letterContent"></p>
+            <button type="button" id="toCakeBtn" class="cosmic-btn warm-btn">
+              <span>★</span> Cùng Đến Khoảnh Khắc Ước Nguyện <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="scene-cake" class="cosmos-scene">
+        <div class="balloons-layer" id="cakeBalloons" aria-hidden="true"></div>
+        <canvas id="cakeFireworksCanvas" class="bg-canvas"></canvas>
+
+        <div class="cake-stage">
+          <div class="crown-badge"><i class="fa-solid fa-crown"></i></div>
+          <h2 class="script-hero compact">Happy Birthday</h2>
+          <div class="recipient-banner compact">
+            <span class="spark">✦</span>
+            <span id="cakeRecipientName">HÀ PHƯƠNG</span>
+            <span class="spark">✦</span>
+          </div>
+          <p class="cake-subwish" id="cakeSubWish"></p>
+          <div class="cake-holo-wrap" id="cakeHoloWrap">
+            <div class="holo-rings" aria-hidden="true">
+              <span class="ring r1"></span>
+              <span class="ring r2"></span>
+              <span class="ring r3"></span>
+            </div>
+
+            <div class="cake-body" id="birthdayCake">
+              <div class="candles-row" id="candlesRow">
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+                <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+              </div>
+              <div class="tier tier-top">
+                <div class="frosting"></div>
+              </div>
+              <div class="tier tier-mid">
+                <div class="frosting"></div>
+              </div>
+              <div class="tier tier-base">
+                <div class="frosting"></div>
+            </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <p class="cake-prompt" id="cakePrompt">
+          “Hãy nhắm mắt, ước một điều thật đẹp nhé...”
+          </p>
+
+         <button type="button" id="blowBtn" class="cosmic-btn blow-btn">
+            <i class="fa-solid fa-wind"></i>
+            <span id="blowBtnText">Hãy nhấn và giữ để thổi nến</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <div id="wishSentCard" class="wish-sent-card hidden">
+            <p class="wish-sent-title">✨ Điều ước đã được gửi tới vũ trụ! ✨</p>
+            <p class="wish-sent-sub" id="afterBlowMsg"></p>
+          </div>
+        </div>
+      </section>
+      <section id="scene-fireworks" class="cosmos-scene">
+        <canvas id="grandFireworksCanvas" class="full-canvas"></canvas>
+
+        <div class="fw-top-header">
+          <p class="fw-kicker">Chúc mừng sinh nhật</p>
+          <h2 class="fw-hero-name">Hà Phương <span class="spark">✦</span></h2>
+          <p class="fw-subline">Tuổi mới thật nhiều niềm vui, khỏe mạnh và cười thật nhiều nha!</p>
+        </div>
+
+        <div class="fw-toast hidden" id="fwToast">
+          Cười thật nhiều nha, nụ cười của bạn đáng giá lắm 😊
+        </div>
+
+        <div class="fw-bottom-controls">
+          <button type="button" id="toGalleryBtn" class="cosmic-btn gold-btn hidden">
+            <span>✦</span> XEM ĐOẠN KẾT <span>✦</span>
+          </button>
+        </div>
+      </section>
+      <section id="scene-gallery" class="cosmos-scene">
+        <div id="galleryViewport" class="gallery-viewport">
+          <div class="center-orb">
+            <p class="orb-script">Happy Birthday</p>
+            <p class="orb-name" id="orbRecipientName">HÀ PHƯƠNG • 11.12</p>
+          </div>
+          <div id="galleryWorld" class="gallery-world">
+            <div id="orbitCardsLayer" class="orbit-cards-layer"></div>
+          </div>
+        </div>
+        <canvas id="catLeftCanvas" class="pixel-cat left" width="160" height="160" aria-hidden="true"></canvas>
+        <canvas id="catRightCanvas" class="pixel-cat right" width="160" height="160" aria-hidden="true"></canvas>
+
+        <div class="final-ending-banner" id="finalEndingBanner">
+          Hết rồi! Nhìn cái gì nữa, out đi ;-; @@
+        </div>
+
+        <div class="gallery-controls-bar">
+          <button type="button" id="replayAllBtn" class="replay-pill">
+            <i class="fa-solid fa-rotate-left"></i> Xem lại từ đầu
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/passcode.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/cosmos.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/gallery3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
