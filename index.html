@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Học kì I - Tin học 12 (2026–2027)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">TIN 12</div>
+        <div>
+          <h1 id="exam-title">KIỂM TRA HỌC KÌ I - MÔN TIN HỌC 12</h1>
+          <p id="exam-subtitle">Năm học 2026–2027 • Nội dung: Bài 6 – Bài 11</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="timer-box" title="Thời gian làm bài">
+          <span class="timer-icon">⏱</span>
+          <span id="timer-display">00:00</span>
+        </div>
+        <button id="btn-submit" class="btn btn-primary">Nộp bài</button>
+        <button id="btn-reset" class="btn btn-outline" title="Làm lại từ đầu">Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="control-bar">
+    <div class="control-bar-inner">
+      <div class="control-group">
+        <label for="mode-select">Chế độ:</label>
+        <select id="mode-select">
+          <option value="all">Toàn bộ ngân hàng (100 TN + 20 Đ/S)</option>
+          <option value="mock">Đề thi thử chuẩn (24 TN + 4 Đ/S - 45 phút)</option>
+          <option value="part1">Chỉ Phần I (100 Trắc nghiệm)</option>
+          <option value="part2">Chỉ Phần II (20 Đúng/Sai)</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="level-filter-group">
+        <label for="level-select">Mức độ (Phần I):</label>
+        <select id="level-select">
+          <option value="ALL">Tất cả (NB, TH, VD)</option>
+          <option value="NB">Nhận biết [NB]</option>
+          <option value="TH">Thông hiểu [TH]</option>
+          <option value="VD">Vận dụng [VD]</option>
+        </select>
+      </div>
+
+      <label class="toggle-label" title="Hiện đáp án và giải thích ngay sau khi chọn">
+        <input type="checkbox" id="instant-mode">
+        <span>Chế độ ôn tập (Hiện đáp án ngay)</span>
+      </label>
+
+      <label class="toggle-label hidden" id="wrong-only-label">
+        <input type="checkbox" id="wrong-only-toggle">
+        <span>Chỉ hiện câu sai / chưa đúng</span>
+      </label>
+
+      <button id="btn-new-mock" class="btn btn-sm btn-secondary hidden">Đổi đề ngẫu nhiên</button>
+    </div>
+  </section>
+
+  <main class="layout">
+    <div class="exam-content">
+      <div id="result-banner" class="result-banner hidden">
+        <div class="result-header">
+          <div>
+            <h2>Kết quả bài làm</h2>
+            <p id="result-subtitle"></p>
+          </div>
+          <div class="score-pill">
+            <span class="score-label">Điểm quy đổi (thang 10)</span>
+            <strong id="score-total">0.00</strong>
+          </div>
+        </div>
+        <div class="result-stats">
+          <div class="stat-card">
+            <span class="stat-title">Phần I (Trắc nghiệm)</span>
+            <strong id="stat-p1">0 / 0</strong>
+            <small id="stat-p1-pts">0.00 điểm</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Phần II (Đúng/Sai)</span>
+            <strong id="stat-p2">0 / 0 ý</strong>
+            <small id="stat-p2-pts">0.00 điểm</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-title">Thời gian hoàn thành</span>
+            <strong id="stat-time">00:00</strong>
+            <small id="stat-progress">Đã làm 100%</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-head">
+          <h3>Mục lục câu hỏi</h3>
+          <span id="progress-text">0/0 đã làm</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot dot-default"></i> Chưa làm</span>
+          <span><i class="dot dot-answered"></i> Đã làm</span>
+          <span><i class="dot dot-flagged"></i> Đánh dấu</span>
+          <span><i class="dot dot-correct"></i> Đúng</span>
+          <span><i class="dot dot-wrong"></i> Sai</span>
+        </div>
+
+        <div id="nav-part1-wrap">
+          <h4 class="nav-section-title">Phần I: Trắc nghiệm</h4>
+          <div id="nav-part1" class="nav-grid"></div>
+        </div>
+
+        <div id="nav-part2-wrap">
+          <h4 class="nav-section-title">Phần II: Đúng / Sai</h4>
+          <div id="nav-part2" class="nav-grid"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <button id="btn-scroll-top" class="scroll-top hidden" title="Lên đầu trang">↑</button>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
